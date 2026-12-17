@@ -106,6 +106,10 @@ app.get('/api/events', (req, res) => {
   res.setHeader('Connection', 'keep-alive');
   res.flushHeaders?.();
   res.write(`event: connected\ndata: ${JSON.stringify({ ok: true })}\n\n`);
+  if (process.env.VERCEL) {
+    res.end();
+    return;
+  }
   sseClients.add(res);
   req.on('close', () => {
     sseClients.delete(res);
@@ -1336,6 +1340,10 @@ if (fs.existsSync(distDir)) {
 }
 
 const PORT = Number(process.env.PORT) || 3000;
-app.listen(PORT, () => {
-  console.log(`ArogyaConnect Kalaburagi Health Camp Platform running on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`ArogyaConnect Kalaburagi Health Camp Platform running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
