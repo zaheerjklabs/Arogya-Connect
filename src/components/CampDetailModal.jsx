@@ -154,11 +154,11 @@ export default function CampDetailModal({ camp, onClose, onRegister }) {
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
-            <div className="h-36 w-full bg-slate-100">
+            <div className="w-full bg-slate-100" style={{ height: '160px' }}>
               <iframe
                 title={`Map for ${camp.venue}`}
                 src={mapEmbedUrl}
-                className="w-full h-full border-0"
+                style={{ width: '100%', height: '160px', border: 0, display: 'block' }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

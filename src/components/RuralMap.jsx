@@ -124,11 +124,11 @@ export default function RuralMap({ villages = [], camps = [], hospitals = [], on
           </div>
         </div>
 
-        <div className="relative w-full h-[440px] bg-slate-100">
+        <div className="relative w-full bg-slate-100" style={{ height: '440px' }}>
           <iframe
             title="Kalaburagi Rural Health Camp Google Map"
             src={mapEmbedUrl}
-            className="w-full h-full border-0"
+            style={{ width: '100%', height: '440px', border: 0, display: 'block' }}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
